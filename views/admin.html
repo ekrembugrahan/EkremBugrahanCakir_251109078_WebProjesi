@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Kulübü | Admin Paneli</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="e-ust-alan">
+        <a href="/" class="e-logo"><i class="fa-solid fa-book-open"></i> Kitap Kulübü Yönetim</a>
+        <button class="e-hamburger-btn" onclick="menuAcKapa()"><i class="fa-solid fa-bars"></i></button>
+        <ul class="e-menu" id="ana-menu">
+            <li><a href="/" class="e-menu-elemani"><i class="fa-solid fa-house"></i> Siteye Dön</a></li>
+            <li><a href="/admin" class="e-menu-elemani e-aktif-sayfa"><i class="fa-solid fa-user-shield"></i> Admin
+                    Paneli</a></li>
+            <li><a href="/api/251109078/cikis" class="e-menu-elemani" style="color:#ef4444;"><i
+                        class="fa-solid fa-right-from-bracket"></i> Çıkış Yap</a></li>
+        </ul>
+    </nav>
+
+    <div class="e-hosgeldin-karti">
+        <h3><i class="fa-solid fa-hand-sparkles"></i> Hoş Geldiniz, Admin!</h3>
+        <p>Sistemdeki tüm kitapları buradan yönetebilirsiniz. Kitap ekleyebilir, güncelleyebilir veya silebilirsiniz.
+        </p>
+    </div>
+
+    <h2 class="e-bolum-basligi"><i class="fa-solid fa-plus-circle"></i> Kitap Ekle / Güncelle</h2>
+
+    <div class="e-form-kutusu">
+        <form id="admin-kitap-form" onsubmit="adminKitapEkle(event)">
+            <input type="hidden" id="a-kitap-id">
+
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Kitap Adı</label>
+                <input type="text" id="a-ad" class="e-form-girdi" placeholder="Kitabın adı" required>
+            </div>
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Yazar</label>
+                <input type="text" id="a-yazar" class="e-form-girdi" placeholder="Yazarın adı" required>
+            </div>
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Tür</label>
+                <input type="text" id="a-tur" class="e-form-girdi" placeholder="Örneğin: Bilim Kurgu, Roman" required>
+            </div>
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Puan (1-10)</label>
+                <input type="number" step="0.1" min="1" max="10" id="a-puan" class="e-form-girdi"
+                    placeholder="1.0 - 10.0" required>
+            </div>
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Okuma Durumu</label>
+                <select id="a-durum" class="e-form-secim" required>
+                    <option value="Okundu">Okundu</option>
+                    <option value="Okunuyor">Okunuyor</option>
+                    <option value="Planlandı">Planlandı</option>
+                </select>
+            </div>
+            <button type="submit" class="e-genel-buton" id="a-kaydet-btn"><i class="fa-solid fa-floppy-disk"></i> Kitap
+                Ekle</button>
+            <button type="button" class="e-genel-buton e-admin-iptal-btn" id="a-iptal-btn" onclick="formSifirla()"><i
+                    class="fa-solid fa-xmark"></i> İptal Et</button>
+        </form>
+    </div>
+
+    <h2 class="e-bolum-basligi"><i class="fa-solid fa-database"></i> Sistemdeki Kitaplar</h2>
+    <p class="e-bolum-aciklamasi">Tablodaki butonlar ile kitapları düzenleyebilir veya silebilirsiniz</p>
+
+    <div class="e-tablo-sarmalici">
+        <table class="e-veri-tablosu">
+            <thead>
+                <tr>
+                    <th>Kitap Adı</th>
+                    <th>Yazar</th>
+                    <th>Tür</th>
+                    <th>Puan</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody id="admin-kitap-tablosu">
+                <tr>
+                    <td colspan="6" class="e-metin-merkez">
+                        <div class="e-yukleniyor-kutusu"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="e-alt-bilgi">
+        <p>&copy; 2026 Ekrem Buğrahan Çakır - Öğrenci No: 251109078 - Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', adminKitaplariGetir);
+    </script>
+</body>
+
+</html>

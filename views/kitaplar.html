@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Kulübü | Kitap Listesi</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="e-ust-alan">
+        <a href="/" class="e-logo"><i class="fa-solid fa-book-open"></i> Kitap Kulübü</a>
+        <button class="e-hamburger-btn" onclick="menuAcKapa()"><i class="fa-solid fa-bars"></i></button>
+        <ul class="e-menu" id="ana-menu">
+            <li><a href="/" class="e-menu-elemani"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+            <li><a href="/kitaplar" class="e-menu-elemani e-aktif-sayfa"><i class="fa-solid fa-list"></i> Kitaplar</a>
+            </li>
+            <li><a href="/iletisim" class="e-menu-elemani"><i class="fa-solid fa-envelope"></i> İletişim</a></li>
+            <li id="menu-giris-alani"><a href="/giris" class="e-menu-elemani"><i class="fa-solid fa-user"></i> Giriş
+                    Yap</a></li>
+        </ul>
+    </nav>
+
+    <div class="e-sayfa-basi">
+        <h1><i class="fa-solid fa-book"></i> Kulüp Kitap Listesi</h1>
+        <p>Kulübümüzde okunan ve planlanan kitapları inceleyebilirsiniz</p>
+    </div>
+
+    <!-- Arama kutusu -->
+    <div style="padding-top: 2rem;">
+        <input type="text" id="kitap-arama" class="e-arama-kutusu" placeholder="Kitap adı, yazar veya tür ara..."
+            onkeyup="kitaplardaAra(event)">
+    </div>
+
+    <!-- Kitap tablosu -->
+    <div class="e-tablo-sarmalici">
+        <table class="e-veri-tablosu">
+            <thead>
+                <tr>
+                    <th><i class="fa-solid fa-book"></i> Kitap Adı</th>
+                    <th><i class="fa-solid fa-pen-nib"></i> Yazar</th>
+                    <th><i class="fa-solid fa-tags"></i> Tür</th>
+                    <th><i class="fa-solid fa-star"></i> Puan</th>
+                    <th><i class="fa-solid fa-circle-info"></i> Durum</th>
+                </tr>
+            </thead>
+            <tbody id="kitap-tablosu-govde">
+                <tr>
+                    <td colspan="5" class="e-metin-merkez">
+                        <div class="e-yukleniyor-kutusu"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="e-alt-bilgi">
+        <p>&copy; 2026 Ekrem Buğrahan Çakır - Öğrenci No: 251109078 - Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', kitaplariGetirVeTabloyaYaz);
+    </script>
+</body>
+
+</html>

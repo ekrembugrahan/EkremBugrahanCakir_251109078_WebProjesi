@@ -1,0 +1,791 @@
+/* ================================================================ */
+/* Hocam, evrensel secici ile margin ve paddingleri sifirladim ki    */
+/* tarayici farki olmasin, butun tarayicilarda ayni gorunsun         */
+/* ================================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ================================================================ */
+/* Hocam, menuyu sayfa kaydirilsa bile ustte tutmak icin position    */
+/* sticky kullandim. z-index ile de her seyin ustunde olmasini       */
+/* sagladim ki scroll yapinca menu kaybolmasin                       */
+/* ================================================================ */
+.e-ust-alan {
+    background: linear-gradient(135deg, #0b1c3d 0%, #1e3a5f 100%);
+    color: #fff;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 65px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+}
+
+.e-logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.e-logo i {
+    color: #60a5fa;
+}
+
+.e-menu {
+    list-style: none;
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+}
+
+.e-menu li {
+    position: relative;
+}
+
+.e-menu-elemani {
+    color: #cbd5e1;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.e-menu-elemani:hover {
+    color: #fff;
+    background-color: rgba(59, 130, 246, 0.25);
+}
+
+.e-menu-elemani.e-aktif-sayfa {
+    color: #60a5fa;
+    background-color: rgba(59, 130, 246, 0.15);
+}
+
+/* Hamburger menü butonu - mobilde görünecek */
+.e-hamburger-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+/* ================================================================ */
+/* ANA SAYFA HERO (KAHRAMAN) ALANI                                  */
+/* Hocam burada position ve z-index kullanarak yazi ile gorseli      */
+/* ust uste bindirdim, koyu katman da okunabilirligi arttiriyor      */
+/* ================================================================ */
+.e-kahraman-alani {
+    position: relative;
+    height: 85vh;
+    min-height: 500px;
+    background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+/* Gorselin ustune koyu katman */
+.e-kahraman-katmani {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(11, 28, 61, 0.8) 0%, rgba(30, 58, 95, 0.7) 100%);
+    z-index: 1;
+}
+
+.e-kahraman-icerik {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    padding: 2rem;
+    animation: e-yukari-gel 1s ease-out;
+}
+
+@keyframes e-yukari-gel {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.e-kahraman-baslik {
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4);
+    line-height: 1.2;
+}
+
+.e-kahraman-altbaslik {
+    font-size: 1.15rem;
+    margin-bottom: 2rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.e-kulube-katil-butonu {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.e-kulube-katil-butonu:hover {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+}
+
+/* ================================================================ */
+/* BOLUM BASLIK VE GENEL KARTLAR                                     */
+/* Hocam kartlari yan yana dizmek icin flex kullandim                */
+/* ================================================================ */
+.e-bolum-basligi {
+    text-align: center;
+    margin: 3rem 0 0.5rem;
+    color: #0b1c3d;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.e-bolum-aciklamasi {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.e-kart-izgarasi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    padding: 1rem 2rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.e-kitap-karti {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    width: 280px;
+    padding: 2rem 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+.e-kitap-karti:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.e-kitap-karti i {
+    font-size: 2.5rem;
+    color: #3b82f6;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.e-kitap-karti h3 {
+    color: #0b1c3d;
+    margin-bottom: 0.4rem;
+    font-size: 1.15rem;
+}
+
+.e-kitap-karti p {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.e-kitap-karti .e-kitap-tur {
+    display: inline-block;
+    background-color: #eff6ff;
+    color: #3b82f6;
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+/* Etkinlik kartlari */
+.e-etkinlik-karti {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    width: 350px;
+    padding: 1.5rem;
+    border-left: 4px solid #3b82f6;
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.e-etkinlik-karti:hover {
+    transform: translateY(-5px);
+}
+
+.e-etkinlik-karti h3 {
+    color: #0b1c3d;
+    margin-bottom: 0.3rem;
+}
+
+.e-etkinlik-karti .e-etkinlik-tarih {
+    color: #3b82f6;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.e-etkinlik-karti p {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* Yorum kartlari */
+.e-yorum-karti {
+    background: linear-gradient(135deg, #f8fafc, #eff6ff);
+    border: 1px solid #dbeafe;
+}
+
+.e-yorum-karti em {
+    color: #334155;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.e-yorum-yazan {
+    margin-top: 1rem;
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+/* ================================================================ */
+/* VERI TABLOLARI                                                     */
+/* Hocam burada satirlarin sirasiyla farkli renkte olmasini          */
+/* nth-child ile sagladim, boylece tablo daha okunakli oluyor        */
+/* ================================================================ */
+.e-tablo-sarmalici {
+    max-width: 1100px;
+    margin: 2rem auto;
+    overflow-x: auto;
+    padding: 0 1rem;
+}
+
+.e-veri-tablosu {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.e-veri-tablosu th,
+.e-veri-tablosu td {
+    padding: 1rem 1.2rem;
+    text-align: left;
+}
+
+.e-veri-tablosu th {
+    background: linear-gradient(135deg, #0b1c3d, #1e3a5f);
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.e-veri-tablosu tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.e-veri-tablosu tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+.e-veri-tablosu tr:hover {
+    background-color: #eff6ff;
+    transition: background-color 0.2s;
+}
+
+.e-veri-tablosu td {
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.95rem;
+}
+
+/* Durum etiketi */
+.e-durum-etiketi {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.e-durum-okundu {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.e-durum-okunuyor {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.e-durum-planlandi {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+/* Puan yildizi */
+.e-puan-yildiz {
+    color: #f59e0b;
+}
+
+/* ================================================================ */
+/* FORMLAR (Giris, Kayit, Iletisim, Admin)                           */
+/* ================================================================ */
+.e-form-kutusu {
+    background: #fff;
+    max-width: 520px;
+    margin: 2rem auto 3rem;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.e-form-baslik {
+    color: #0b1c3d;
+    margin-bottom: 1.2rem;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.e-form-grup {
+    margin-bottom: 1.2rem;
+}
+
+.e-form-etiket {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.95rem;
+}
+
+.e-form-girdi,
+.e-form-secim,
+.e-form-metin-alani {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background: #f8fafc;
+}
+
+.e-form-girdi:focus,
+.e-form-secim:focus,
+.e-form-metin-alani:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    background: #fff;
+}
+
+.e-form-metin-alani {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.e-radyo-grup {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.e-radyo-grup label {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    cursor: pointer;
+    color: #475569;
+}
+
+/* Butonlar */
+.e-genel-buton {
+    width: 100%;
+    padding: 0.8rem;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.e-genel-buton:hover {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.e-kucuk-buton {
+    padding: 0.4rem 0.75rem;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: opacity 0.2s;
+    margin: 0 0.15rem;
+}
+
+.e-kucuk-buton:hover {
+    opacity: 0.85;
+}
+
+.e-sil-butonu {
+    background-color: #ef4444;
+}
+
+.e-duzenle-butonu {
+    background-color: #f59e0b;
+}
+
+/* Sekme butonlari (Giris/Kayit) */
+.e-sekme-butonlari {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #e2e8f0;
+}
+
+.e-sekme-buton {
+    flex: 1;
+    padding: 0.7rem;
+    background: #f8fafc;
+    border: none;
+    color: #64748b;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.e-sekme-buton.e-sekme-aktif {
+    background: linear-gradient(135deg, #0b1c3d, #1e3a5f);
+    color: white;
+}
+
+/* Admin iptal butonu */
+.e-admin-iptal-btn {
+    background: #6b7280 !important;
+    margin-top: 0.5rem;
+    display: none;
+}
+
+/* ================================================================ */
+/* IFRAME VIDEO VE HARITA                                            */
+/* ================================================================ */
+.e-medya-alani {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    padding: 1rem 2rem 2rem;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+.e-medya-kutusu {
+    flex: 1;
+    min-width: 300px;
+    max-width: 550px;
+}
+
+.e-medya-kutusu h3 {
+    margin-bottom: 0.8rem;
+    color: #0b1c3d;
+    font-size: 1.1rem;
+}
+
+.e-medya-kutusu iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ================================================================ */
+/* ALT BILGI (FOOTER)                                                */
+/* ================================================================ */
+.e-alt-bilgi {
+    background: linear-gradient(135deg, #0b1c3d 0%, #1e3a5f 100%);
+    color: #94a3b8;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    font-size: 0.9rem;
+}
+
+.e-alt-bilgi a {
+    color: #60a5fa;
+}
+
+/* ================================================================ */
+/* YARDIMCI SINIFLAR                                                 */
+/* Hocam inline style yazmak yerine bu siniflari kullaniyorum        */
+/* ================================================================ */
+.e-gizli {
+    display: none !important;
+}
+
+.e-metin-merkez {
+    text-align: center;
+}
+
+.e-hata-mesaji {
+    color: #ef4444;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.e-basarili-mesaji {
+    color: #16a34a;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.e-bilgi-metni {
+    margin-top: 1.2rem;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+/* Admin Hos Geldin Karti */
+.e-hosgeldin-karti {
+    background: linear-gradient(135deg, #3b82f6, #0b1c3d);
+    color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    max-width: 1100px;
+    margin: 2rem auto;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.e-hosgeldin-karti h3 {
+    margin-bottom: 0.3rem;
+    font-size: 1.4rem;
+}
+
+.e-hosgeldin-karti p {
+    color: #dbeafe;
+    font-size: 0.95rem;
+}
+
+/* Arama Kutusu */
+.e-arama-kutusu {
+    width: 100%;
+    max-width: 450px;
+    padding: 0.75rem 1rem;
+    margin: 0 auto 1.5rem;
+    display: block;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background: #fff;
+    font-family: inherit;
+}
+
+.e-arama-kutusu:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Yukleniyor Animasyonu */
+.e-yukleniyor-kutusu {
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    border-top-color: #3b82f6;
+    animation: e-donme 0.8s linear infinite;
+    margin: 1rem auto;
+}
+
+@keyframes e-donme {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Toast Bildirimi */
+.e-bildirim-kutusu {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    z-index: 9999;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    font-size: 0.95rem;
+}
+
+.e-bildirim-goster {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.e-bildirim-basarili {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.e-bildirim-hata {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* Iletisim sayfasi icin sayfa basligi alani */
+.e-sayfa-basi {
+    background: linear-gradient(135deg, #0b1c3d 0%, #1e3a5f 100%);
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.e-sayfa-basi h1 {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+}
+
+.e-sayfa-basi p {
+    color: #94a3b8;
+}
+
+/* ================================================================ */
+/* RESPONSIVE DUZENLEMELER                                           */
+/* Hocam ekran kuculdugunde menu ve kartlar duzgun gorunsun diye     */
+/* media query ile ayarladim                                         */
+/* ================================================================ */
+@media (max-width: 768px) {
+    .e-ust-alan {
+        padding: 0 1rem;
+    }
+
+    .e-hamburger-btn {
+        display: block;
+    }
+
+    .e-menu {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: #0b1c3d;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .e-menu.e-menu-acik {
+        display: flex;
+    }
+
+    .e-menu-elemani {
+        padding: 0.8rem 1rem;
+        border-radius: 6px;
+        width: 100%;
+    }
+
+    .e-kahraman-baslik {
+        font-size: 2.2rem;
+    }
+
+    .e-kahraman-altbaslik {
+        font-size: 1rem;
+    }
+
+    .e-form-kutusu {
+        margin: 1.5rem 1rem;
+    }
+
+    .e-hosgeldin-karti {
+        margin: 1rem;
+    }
+
+    .e-tablo-sarmalici {
+        margin: 1rem;
+    }
+
+    .e-radyo-grup {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

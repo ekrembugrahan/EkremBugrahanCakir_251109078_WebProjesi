@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Kitap Kulübü Yönetim Sistemi - Kitap okumak ve paylaşımda bulunmak için kulübümüze katılabilirsiniz.">
+    <title>Kitap Kulübü | Ana Sayfa</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="e-ust-alan">
+        <a href="/" class="e-logo"><i class="fa-solid fa-book-open"></i> Kitap Kulübü</a>
+        <button class="e-hamburger-btn" onclick="menuAcKapa()"><i class="fa-solid fa-bars"></i></button>
+        <ul class="e-menu" id="ana-menu">
+            <li><a href="/" class="e-menu-elemani e-aktif-sayfa"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+            <li><a href="/kitaplar" class="e-menu-elemani"><i class="fa-solid fa-list"></i> Kitaplar</a></li>
+            <li><a href="/iletisim" class="e-menu-elemani"><i class="fa-solid fa-envelope"></i> İletişim</a></li>
+            <li id="menu-giris-alani"><a href="/giris" class="e-menu-elemani"><i class="fa-solid fa-user"></i> Giriş
+                    Yap</a></li>
+        </ul>
+    </nav>
+
+    <header class="e-kahraman-alani">
+        <div class="e-kahraman-katmani"></div>
+        <div class="e-kahraman-icerik">
+            <h1 class="e-kahraman-baslik">Kitap Kulübüne Hoş Geldiniz</h1>
+            <p class="e-kahraman-altbaslik">Yeni dünyalar keşfetmek, fikirleri paylaşmak ve tartışmak için aramıza
+                katılın. Birlikte okumak, birlikte büyümektir.</p>
+            <a href="/giris" class="e-kulube-katil-butonu"><i class="fa-solid fa-user-plus"></i> Kulübe Katıl</a>
+        </div>
+    </header>
+
+    <h2 class="e-bolum-basligi"><i class="fa-solid fa-fire" style="color:#ef4444;"></i> Popüler Kitaplar</h2>
+    <p class="e-bolum-aciklamasi">Kulübümüzde en çok okunan ve beğenilen kitaplar</p>
+    <div class="e-kart-izgarasi">
+        <div class="e-kitap-karti">
+            <i class="fa-solid fa-rocket"></i>
+            <h3>Dune</h3>
+            <p>Frank Herbert</p>
+            <span class="e-kitap-tur">Bilim Kurgu</span>
+        </div>
+        <div class="e-kitap-karti">
+            <i class="fa-solid fa-landmark"></i>
+            <h3>Sapiens</h3>
+            <p>Yuval Noah Harari</p>
+            <span class="e-kitap-tur">Tarih</span>
+        </div>
+        <div class="e-kitap-karti">
+            <i class="fa-solid fa-eye"></i>
+            <h3>1984</h3>
+            <p>George Orwell</p>
+            <span class="e-kitap-tur">Roman</span>
+        </div>
+        <div class="e-kitap-karti">
+            <i class="fa-solid fa-book-skull"></i>
+            <h3>Suç ve Ceza</h3>
+            <p>Fyodor Dostoyevski</p>
+            <span class="e-kitap-tur">Roman</span>
+        </div>
+    </div>
+
+    <h2 class="e-bolum-basligi"><i class="fa-solid fa-calendar-days" style="color:#3b82f6;"></i> Yaklaşan Etkinlikler
+    </h2>
+    <p class="e-bolum-aciklamasi">Kulübümüzün planladığı etkinlikleri kaçırmayın</p>
+    <div class="e-kart-izgarasi">
+        <div class="e-etkinlik-karti">
+            <div class="e-etkinlik-tarih"><i class="fa-regular fa-calendar"></i> 5 Haziran 2026, Cuma</div>
+            <h3>Bilim Kurgu Geceleri</h3>
+            <p>Frank Herbert'in Dune serisi üzerine tartışma ve kitap değerlendirmesi yapılacaktır. Tüm üyelerimiz
+                davetlidir.</p>
+        </div>
+        <div class="e-etkinlik-karti">
+            <div class="e-etkinlik-tarih"><i class="fa-regular fa-calendar"></i> 12 Haziran 2026, Cuma</div>
+            <h3>Yazar Söyleşi: Modern Klasikler</h3>
+            <p>Konuk yazarımız ile çağdaş edebiyat üzerine keyifli bir sohbet gerçekleştirilecektir.</p>
+        </div>
+        <div class="e-etkinlik-karti">
+            <div class="e-etkinlik-tarih"><i class="fa-regular fa-calendar"></i> 20 Haziran 2026, Cumartesi</div>
+            <h3>Kütüphane Gezisi</h3>
+            <p>İstanbul Beyazıt Devlet Kütüphanesi'ne toplu ziyaret düzenliyoruz. Katılım için kayıt yaptırmayı
+                unutmayın.</p>
+        </div>
+    </div>
+
+    <h2 class="e-bolum-basligi"><i class="fa-solid fa-comments" style="color:#10b981;"></i> Üye Yorumları</h2>
+    <p class="e-bolum-aciklamasi">Kulüp üyelerimiz ne diyor?</p>
+    <div class="e-kart-izgarasi">
+        <div class="e-kitap-karti e-yorum-karti">
+            <i class="fa-solid fa-quote-left" style="color:#3b82f6; font-size:1.5rem;"></i>
+            <em>"Bu kulübe katıldığımdan beri okuma alışkanlığım çok gelişti. Her hafta yeni bir kitap
+                keşfediyorum."</em>
+            <p class="e-yorum-yazan">- Ahmet Y.</p>
+        </div>
+        <div class="e-kitap-karti e-yorum-karti">
+            <i class="fa-solid fa-quote-left" style="color:#3b82f6; font-size:1.5rem;"></i>
+            <em>"Tartışma akşamları favori etkinliğim. Harika kitaplar seçiliyor ve çok keyifli sohbetler oluyor."</em>
+            <p class="e-yorum-yazan">- Ayşe B.</p>
+        </div>
+        <div class="e-kitap-karti e-yorum-karti">
+            <i class="fa-solid fa-quote-left" style="color:#3b82f6; font-size:1.5rem;"></i>
+            <em>"Farklı türlerden kitaplarla tanışmama vesile oldu. Herkese tavsiye ederim."</em>
+            <p class="e-yorum-yazan">- Mehmet K.</p>
+        </div>
+    </div>
+
+    <h2 class="e-bolum-basligi"><i class="fa-solid fa-phone" style="color:#0b1c3d;"></i> Bize Ulaşın</h2>
+    <p class="e-bolum-aciklamasi">Sorularınız için bizimle iletişime geçebilirsiniz</p>
+    <div class="e-kart-izgarasi">
+        <div class="e-kitap-karti">
+            <i class="fa-solid fa-location-dot" style="color:#ef4444;"></i>
+            <h3>Adres</h3>
+            <p>Beyazıt, İstanbul / Türkiye</p>
+        </div>
+        <div class="e-kitap-karti">
+            <i class="fa-solid fa-envelope" style="color:#3b82f6;"></i>
+            <h3>E-posta</h3>
+            <p>info@kitapkulubu.com</p>
+        </div>
+        <div class="e-kitap-karti">
+            <i class="fa-solid fa-phone" style="color:#10b981;"></i>
+            <h3>Telefon</h3>
+            <p>+90 (212) 555 00 78</p>
+        </div>
+    </div>
+
+    <footer class="e-alt-bilgi">
+        <p>&copy; 2026 Ekrem Buğrahan Çakır - Öğrenci No: 251109078 - Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

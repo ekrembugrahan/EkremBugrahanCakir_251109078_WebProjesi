@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Kulübü | İletişim</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="e-ust-alan">
+        <a href="/" class="e-logo"><i class="fa-solid fa-book-open"></i> Kitap Kulübü</a>
+        <button class="e-hamburger-btn" onclick="menuAcKapa()"><i class="fa-solid fa-bars"></i></button>
+        <ul class="e-menu" id="ana-menu">
+            <li><a href="/" class="e-menu-elemani"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+            <li><a href="/kitaplar" class="e-menu-elemani"><i class="fa-solid fa-list"></i> Kitaplar</a></li>
+            <li><a href="/iletisim" class="e-menu-elemani e-aktif-sayfa"><i class="fa-solid fa-envelope"></i>
+                    İletişim</a></li>
+            <li id="menu-giris-alani"><a href="/giris" class="e-menu-elemani"><i class="fa-solid fa-user"></i> Giriş
+                    Yap</a></li>
+        </ul>
+    </nav>
+
+    <div class="e-sayfa-basi">
+        <h1><i class="fa-solid fa-paper-plane"></i> Bize Ulaşın</h1>
+        <p>Soru, öneri veya katılım için bizimle iletişime geçin</p>
+    </div>
+
+    <div class="e-form-kutusu">
+        <h3 class="e-form-baslik"><i class="fa-solid fa-pen-to-square"></i> İletişim Formu</h3>
+        <form onsubmit="iletisimGonder(event)">
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Ad Soyad</label>
+                <input type="text" class="e-form-girdi" placeholder="Adınız Soyadınız" required>
+            </div>
+
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Email</label>
+                <input type="email" class="e-form-girdi" placeholder="E-posta adresiniz" required>
+            </div>
+
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Cinsiyetiniz</label>
+                <div class="e-radyo-grup">
+                    <label><input type="radio" name="cinsiyet" value="erkek"> Erkek</label>
+                    <label><input type="radio" name="cinsiyet" value="kadin"> Kadın</label>
+                    <label><input type="radio" name="cinsiyet" value="belirtmek-istemiyorum" checked> Belirtmek
+                        İstemiyorum</label>
+                </div>
+            </div>
+
+            <div class="e-form-grup">
+                <label class="e-form-etiket">İlgilendiğiniz Kulüp Türü</label>
+                <select class="e-form-secim" required>
+                    <option value="">Lütfen seçiniz</option>
+                    <option value="roman">Roman</option>
+                    <option value="bilim-kurgu">Bilim Kurgu</option>
+                    <option value="tarih">Tarih</option>
+                </select>
+            </div>
+
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Mesajınız</label>
+                <textarea class="e-form-metin-alani" placeholder="Bize ne söylemek istersiniz?" required></textarea>
+            </div>
+
+            <button type="submit" class="e-genel-buton"><i class="fa-solid fa-paper-plane"></i> Gönder</button>
+        </form>
+    </div>
+
+    <h2 class="e-bolum-basligi"><i class="fa-solid fa-map-location-dot"></i> Bizi Ziyaret Edin</h2>
+    <p class="e-bolum-aciklamasi">Konumumuz ve kitap inceleme videomuz</p>
+    <div class="e-medya-alani">
+        <div class="e-medya-kutusu">
+            <h3><i class="fa-solid fa-location-dot" style="color:#ef4444;"></i> Konumumuz (İstanbul Beyazıt Devlet
+                Kütüphanesi)</h3>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3010.59868772076!2d28.961362876643875!3d41.01211757134812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab98d63a8a975%3A0x6b637d9fae1b7c15!2sBeyaz%C4%B1t%20Devlet%20K%C3%BCt%C3%BCphanesi!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str"
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="e-medya-kutusu">
+            <h3><i class="fa-brands fa-youtube" style="color:#ef4444;"></i> Haftanın Kitap İncelemesi</h3>
+            <iframe src="https://www.youtube.com/embed/PWeNigzXgQc" title="YouTube video player"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <footer class="e-alt-bilgi">
+        <p>&copy; 2026 Ekrem Buğrahan Çakır - Öğrenci No: 251109078 - Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        function iletisimGonder(e) {
+            e.preventDefault();
+            bildirimGoster("Mesajınız başarıyla gönderildi! Teşekkür ederiz.", 'basarili');
+            e.target.reset();
+        }
+    </script>
+</body>
+
+</html>

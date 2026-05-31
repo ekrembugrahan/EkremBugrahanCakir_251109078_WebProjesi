@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Kulübü | Giriş / Kayıt</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="e-ust-alan">
+        <a href="/" class="e-logo"><i class="fa-solid fa-book-open"></i> Kitap Kulübü</a>
+        <button class="e-hamburger-btn" onclick="menuAcKapa()"><i class="fa-solid fa-bars"></i></button>
+        <ul class="e-menu" id="ana-menu">
+            <li><a href="/" class="e-menu-elemani"><i class="fa-solid fa-house"></i> Ana Sayfa</a></li>
+            <li><a href="/kitaplar" class="e-menu-elemani"><i class="fa-solid fa-list"></i> Kitaplar</a></li>
+            <li><a href="/iletisim" class="e-menu-elemani"><i class="fa-solid fa-envelope"></i> İletişim</a></li>
+        </ul>
+    </nav>
+
+    <div class="e-sayfa-basi">
+        <h1><i class="fa-solid fa-right-to-bracket"></i> Giriş Yap / Kayıt Ol</h1>
+        <p>Kulübe katılmak veya yönetim paneline erişim sağlamak için giriş yapın</p>
+    </div>
+
+    <div class="e-form-kutusu">
+        <div class="e-sekme-butonlari">
+            <button class="e-sekme-buton e-sekme-aktif" id="btn-giris" onclick="sekmeDegistir('giris')"><i
+                    class="fa-solid fa-right-to-bracket"></i> Giriş Yap</button>
+            <button class="e-sekme-buton" id="btn-kayit" onclick="sekmeDegistir('kayit')"><i
+                    class="fa-solid fa-user-plus"></i> Kayıt Ol</button>
+        </div>
+
+        <form id="form-giris" onsubmit="girisYap(event)">
+            <h3 class="e-form-baslik"><i class="fa-solid fa-lock"></i> Giriş Yap</h3>
+            <div id="giris-mesaj" class="e-hata-mesaji"></div>
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Email</label>
+                <input type="email" id="g-email" class="e-form-girdi" placeholder="E-posta adresiniz" required>
+            </div>
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Şifre</label>
+                <input type="password" id="g-sifre" class="e-form-girdi" placeholder="Şifreniz" required>
+            </div>
+            <button type="submit" class="e-genel-buton"><i class="fa-solid fa-arrow-right-to-bracket"></i>
+                Giriş</button>
+            <p class="e-bilgi-metni">
+                <i class="fa-solid fa-circle-info"></i> Admin örneği için: <strong>admin@kulup.com</strong> /
+                <strong>123456</strong> veya yeni kayıt olabilirsiniz.
+            </p>
+        </form>
+
+        <form id="form-kayit" onsubmit="kayitOl(event)" class="e-gizli">
+            <h3 class="e-form-baslik"><i class="fa-solid fa-user-plus"></i> Yeni Üye Kaydı</h3>
+            <div id="kayit-mesaj" class="e-basarili-mesaji"></div>
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Ad Soyad</label>
+                <input type="text" id="k-ad" class="e-form-girdi" placeholder="Adınız Soyadınız" required>
+            </div>
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Email</label>
+                <input type="email" id="k-email" class="e-form-girdi" placeholder="E-posta adresiniz" required>
+            </div>
+            <div class="e-form-grup">
+                <label class="e-form-etiket">Şifre</label>
+                <input type="password" id="k-sifre" class="e-form-girdi" placeholder="En az 6 karakter" required>
+            </div>
+            <button type="submit" class="e-genel-buton"><i class="fa-solid fa-user-check"></i> Kayıt Ol</button>
+        </form>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script>
+        // Giriş ile kayıt formları arasında geçiş yapan fonksiyon
+        function sekmeDegistir(sekme) {
+            if (sekme === 'giris') {
+                document.getElementById('form-giris').classList.remove('e-gizli');
+                document.getElementById('form-kayit').classList.add('e-gizli');
+                document.getElementById('btn-giris').classList.add('e-sekme-aktif');
+                document.getElementById('btn-kayit').classList.remove('e-sekme-aktif');
+            } else {
+                document.getElementById('form-giris').classList.add('e-gizli');
+                document.getElementById('form-kayit').classList.remove('e-gizli');
+                document.getElementById('btn-kayit').classList.add('e-sekme-aktif');
+                document.getElementById('btn-giris').classList.remove('e-sekme-aktif');
+            }
+        }
+    </script>
+</body>
+
+</html>
